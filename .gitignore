@@ -1,0 +1,10 @@
+node_modules/
+dist/
+client/public/monaco/
+**/data/*.db
+**/data/*.db-*
+*.log
+.env
+playwright-report/
+test-results/
+.tmp/

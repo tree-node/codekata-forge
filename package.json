@@ -1,0 +1,23 @@
+{
+  "name": "codekata-forge",
+  "version": "0.1.0",
+  "description": "LLM 生成のコーディング問題を解いて、自動採点と SM-2 復習で定着させる個人学習ツール(Kotlin / TypeScript / SQL / Vue / React / コードレビュー / 設計)",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OWNER/codekata-forge.git"
+  },
+  "scripts": {
+    "setup": "npm install && npm --prefix server install && npm --prefix client install && bash scripts/copy-monaco.sh",
+    "dev": "node node_modules/concurrently/dist/bin/concurrently.js -k -n server,client \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix server run build && npm --prefix client run build",
+    "test": "npm --prefix server run test",
+    "test:e2e": "node node_modules/@playwright/test/cli.js test",
+    "seed": "npm --prefix server run seed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.54.0",
+    "concurrently": "^9.2.0"
+  }
+}

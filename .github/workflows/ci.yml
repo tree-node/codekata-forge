@@ -1,0 +1,29 @@
+# CI: push / PR で ユニット・API テストとビルドを検証する。
+# E2E(Playwright)は Kotlin 実行環境(kotlinc + JDK)が必要なため必須ジョブに含めない
+# (CONTRIBUTING.md 参照。ローカルで npm run test:e2e を実行してから PR する方針)。
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            server/package-lock.json
+            client/package-lock.json
+      - name: Install dependencies
+        run: npm run setup
+      - name: Unit / API tests (Vitest)
+        run: npm test
+      - name: Build (server tsc + client vite)
+        run: npm run build

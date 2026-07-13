@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  /* デザイントークン: ライト画面の基調は #FAFAFA、フォントは Inter */
+  @apply bg-canvas text-slate-900 font-sans;
+}
+
+.markdown-body h1 {
+  @apply text-2xl font-bold mt-4 mb-2;
+}
+.markdown-body h2 {
+  @apply text-xl font-bold mt-4 mb-2;
+}
+.markdown-body h3 {
+  @apply text-lg font-semibold mt-3 mb-1;
+}
+.markdown-body p {
+  @apply my-2 leading-relaxed;
+}
+.markdown-body pre {
+  @apply bg-slate-100 rounded p-3 my-2 overflow-x-auto text-sm font-mono;
+}
+.markdown-body code {
+  @apply bg-slate-100 rounded px-1 text-sm font-mono;
+}
+.markdown-body ul {
+  @apply list-disc pl-6 my-2;
+}
+.markdown-body ol {
+  @apply list-decimal pl-6 my-2;
+}
+
+/* エディタ画面(ダークテーマ)内の Markdown 配色 */
+.markdown-dark .markdown-body pre,
+.markdown-dark .markdown-body code {
+  @apply bg-editor-raised text-editor-text;
+}
